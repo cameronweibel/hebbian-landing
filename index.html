@@ -11,47 +11,54 @@
   <link rel="icon" href="assets/hebbian-icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ── Reset ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ── Custom Properties ── */
+    /* ── Design Tokens (BCG X inspired + Hebbian brand) ── */
     :root {
-      --color-primary: #444444;
-      --color-dark: #1a1a2e;
-      --color-accent-start: #34D399;
-      --color-accent-end: #22D3EE;
-      --color-bg: #FFFFFF;
-      --color-bg-alt: #F8FAFB;
-      --color-text: #333333;
-      --color-text-light: #6B7280;
-      --color-border: #E5E7EB;
-      --gradient-accent: linear-gradient(135deg, var(--color-accent-start), var(--color-accent-end));
-      --max-width: 1200px;
-      --section-padding: 6rem 2rem;
+      --color-charcoal: #232326;
+      --color-charcoal-light: #2c2c30;
+      --color-black: #1a1a1d;
+      --color-white: #ffffff;
+      --color-grey-100: #f5f5f7;
+      --color-grey-200: #e4e4e9;
+      --color-grey-400: #9a9aa0;
+      --color-grey-600: #6b6b73;
+      --color-accent: #34D399;
+      --color-accent-hover: #22D3EE;
+      --color-accent-dark: #02786E;
+      --gradient-accent: linear-gradient(135deg, #34D399, #22D3EE);
+      --font-primary: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      --radius-pill: 30px;
+      --radius-card: 16px;
+      --transition-fast: 0.25s ease;
+      --transition-med: 0.35s ease;
+      --max-width: 1280px;
+      --section-py: clamp(5rem, 10vw, 8rem);
+      --section-px: clamp(1.5rem, 4vw, 4rem);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      font-family: var(--font-primary);
+      font-size: clamp(1rem, 1.2vw, 1.125rem);
+      font-weight: 300;
       line-height: 1.7;
-      color: var(--color-text);
-      background: var(--color-bg);
+      color: var(--color-charcoal);
+      background: var(--color-white);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    h1, h2, h3, h4 {
-      color: var(--color-primary);
-      line-height: 1.2;
-      font-weight: 700;
-    }
-
-    h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-    h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); margin-bottom: 1rem; }
-    h3 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); font-weight: 600; }
+    /* ── Typography ── */
+    h1, h2, h3, h4 { font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(3rem, 7vw, 6rem); }
+    h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+    h3 { font-size: clamp(1.25rem, 2.5vw, 1.625rem); font-weight: 600; }
+    h4 { font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 600; }
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
@@ -59,48 +66,104 @@
     .container {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 var(--section-px);
     }
 
-    /* ── Gradient Underline ── */
-    .gradient-line {
-      height: 3px;
-      background: var(--gradient-accent);
-      border-radius: 2px;
-      width: 80px;
-      margin-top: 0.75rem;
-    }
-
-    /* ── Buttons ── */
-    .btn {
+    /* ── Label ── */
+    .label {
       display: inline-block;
-      padding: 0.875rem 2rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 1rem;
-      transition: transform 0.2s, box-shadow 0.2s;
-      cursor: pointer;
-      border: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
     }
 
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+    .label-accent {
+      color: var(--color-accent);
+    }
+
+    .label-muted {
+      color: var(--color-grey-400);
+    }
+
+    /* ── Buttons (BCG X style: pill, uppercase, bold) ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 2rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-primary);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), padding var(--transition-med);
+      text-decoration: none;
+    }
 
     .btn-primary {
-      background: var(--gradient-accent);
-      color: #1a1a2e;
+      background: var(--color-accent);
+      color: var(--color-black);
+      border-color: var(--color-accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+      border-color: var(--color-accent-hover);
+      padding-left: 2.75rem;
     }
 
     .btn-secondary {
       background: transparent;
-      color: #fff;
-      border: 2px solid rgba(255,255,255,0.3);
+      color: var(--color-white);
+      border-color: var(--color-white);
     }
 
-    .btn-secondary:hover { border-color: rgba(255,255,255,0.6); }
+    .btn-secondary:hover {
+      background: var(--color-accent);
+      color: var(--color-black);
+      border-color: var(--color-accent);
+      padding-left: 2.75rem;
+    }
 
     .btn-dark {
-      background: var(--color-dark);
-      color: #fff;
+      background: var(--color-charcoal);
+      color: var(--color-white);
+      border-color: var(--color-charcoal);
+    }
+
+    .btn-dark:hover {
+      background: var(--color-accent);
+      color: var(--color-black);
+      border-color: var(--color-accent);
+      padding-left: 2.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-charcoal);
+      border-color: var(--color-charcoal);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-accent);
+      color: var(--color-black);
+      border-color: var(--color-accent);
+      padding-left: 2.75rem;
+    }
+
+    .btn-arrow::after {
+      content: '\2192';
+      font-size: 1.1em;
+      transition: transform var(--transition-fast);
+    }
+
+    .btn-arrow:hover::after {
+      transform: translateX(4px);
     }
 
     /* ── Header ── */
@@ -110,38 +173,36 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: box-shadow 0.3s;
+      background: rgba(26, 26, 29, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
     }
-
-    .header.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.08); }
 
     .header-inner {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 1rem 2rem;
+      padding: 1.125rem var(--section-px);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .header-logo svg {
-      height: 28px;
-      width: auto;
-    }
+    .header-logo svg { height: 24px; width: auto; }
+    .header-logo svg path { fill: #ffffff; }
+    .header-logo svg rect { fill: transparent; }
 
-    .nav { display: flex; gap: 2rem; align-items: center; }
+    .nav { display: flex; gap: 2.25rem; align-items: center; }
 
     .nav a {
-      font-size: 0.9rem;
+      font-size: 0.8125rem;
       font-weight: 500;
-      color: var(--color-text-light);
-      transition: color 0.2s;
+      color: var(--color-grey-400);
+      letter-spacing: 0.04em;
+      transition: color var(--transition-fast);
     }
 
-    .nav a:hover { color: var(--color-primary); }
+    .nav a:hover { color: var(--color-white); }
 
     .nav-toggle {
       display: none;
@@ -153,18 +214,43 @@
 
     .nav-toggle span {
       display: block;
-      width: 24px;
+      width: 22px;
       height: 2px;
-      background: var(--color-primary);
-      margin: 6px 0;
-      transition: transform 0.3s, opacity 0.3s;
+      background: var(--color-white);
+      margin: 5px 0;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    /* ── Sections ── */
+    .section-dark {
+      background: var(--color-charcoal);
+      color: var(--color-white);
+    }
+
+    .section-black {
+      background: var(--color-black);
+      color: var(--color-white);
+    }
+
+    .section-light {
+      background: var(--color-white);
+      color: var(--color-charcoal);
+    }
+
+    .section-grey {
+      background: var(--color-grey-100);
+      color: var(--color-charcoal);
+    }
+
+    .section-pad {
+      padding: var(--section-py) 0;
     }
 
     /* ── Hero ── */
     .hero {
-      background: var(--color-dark);
-      color: #fff;
-      padding: 10rem 2rem 6rem;
+      background: var(--color-black);
+      color: var(--color-white);
+      padding: 12rem 0 6rem;
       position: relative;
       overflow: hidden;
     }
@@ -172,255 +258,201 @@
     .hero::after {
       content: '';
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--gradient-accent);
+      top: 0;
+      right: -20%;
+      width: 60%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.08) 0%, transparent 70%);
+      pointer-events: none;
     }
 
-    .hero-content {
-      max-width: var(--max-width);
-      margin: 0 auto;
-    }
+    .hero-content { position: relative; z-index: 1; }
 
     .hero h1 {
-      color: #fff;
-      margin-bottom: 1.5rem;
+      color: var(--color-white);
+      margin-bottom: 2rem;
+      max-width: 900px;
     }
 
-    .hero p {
+    .hero-sub {
       font-size: clamp(1.125rem, 2vw, 1.375rem);
-      color: rgba(255,255,255,0.75);
-      max-width: 680px;
-      margin-bottom: 2.5rem;
-      line-height: 1.6;
+      font-weight: 300;
+      color: var(--color-grey-400);
+      max-width: 620px;
+      margin-bottom: 3rem;
+      line-height: 1.65;
     }
 
     .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-    /* ── Section ── */
-    .section { padding: var(--section-padding); }
-    .section-alt { background: var(--color-bg-alt); }
-
-    .section-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 3.5rem;
-    }
-
-    .section-header p {
-      color: var(--color-text-light);
-      margin-top: 1rem;
-      font-size: 1.125rem;
-    }
-
-    .section-header .gradient-line { margin: 0.75rem auto 0; }
-
-    /* ── Card Grid ── */
-    .card-grid {
+    /* ── Problem ── */
+    .problem-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
-      max-width: var(--max-width);
-      margin: 0 auto;
     }
 
-    .card {
-      background: #fff;
-      border: 1px solid var(--color-border);
-      border-radius: 12px;
-      padding: 2rem;
-      transition: box-shadow 0.3s, transform 0.3s;
+    .problem-card {
+      padding: 2.5rem 2rem;
+      border-radius: var(--radius-card);
+      background: var(--color-charcoal-light);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: border-color var(--transition-fast);
     }
 
-    .card:hover {
-      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
-      transform: translateY(-2px);
+    .problem-card:hover {
+      border-color: rgba(52, 211, 153, 0.3);
     }
 
-    .card h3 { margin-bottom: 0.75rem; }
+    .problem-card .label { color: var(--color-accent); }
 
-    .card p { color: var(--color-text-light); }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--gradient-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.25rem;
-      font-size: 1.5rem;
+    .problem-card h3 {
+      color: var(--color-white);
+      margin-bottom: 1rem;
     }
 
-    /* ── Problem Section ── */
-    .problem-card { border-top: 3px solid transparent; }
-    .problem-card:nth-child(1) { border-image: var(--gradient-accent) 1; }
-    .problem-card:nth-child(2) { border-image: var(--gradient-accent) 1; }
-    .problem-card:nth-child(3) { border-image: var(--gradient-accent) 1; }
+    .problem-card p {
+      color: var(--color-grey-400);
+      font-weight: 300;
+    }
 
-    /* ── Approach Section ── */
+    /* ── Approach ── */
     .approach-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 2rem;
-      max-width: var(--max-width);
-      margin: 0 auto;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
     }
 
-    .approach-item {
-      padding: 1.5rem 0;
+    .approach-item { padding: 2rem 0; }
+
+    .approach-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
     }
 
     .approach-item h3 {
-      margin-bottom: 0.5rem;
-      font-size: 1.125rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.375rem;
     }
 
     .approach-item p {
-      color: var(--color-text-light);
-      font-size: 0.95rem;
+      color: var(--color-grey-600);
+      font-weight: 300;
+      line-height: 1.7;
     }
 
-    .approach-number {
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: var(--gradient-accent);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+    /* ── Workshop ── */
+    .workshop-header {
+      max-width: 700px;
+      margin-bottom: 4rem;
     }
 
-    /* ── Workshop Section ── */
-    .workshop {
-      background: var(--color-dark);
-      color: #fff;
-      padding: var(--section-padding);
-      position: relative;
+    .workshop-header h2 {
+      color: var(--color-white);
+      margin-bottom: 1.25rem;
     }
 
-    .workshop::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--gradient-accent);
+    .workshop-header p {
+      color: var(--color-grey-400);
+      font-size: 1.125rem;
+      font-weight: 300;
     }
 
-    .workshop .section-header h2 { color: #fff; }
-    .workshop .section-header p { color: rgba(255,255,255,0.65); }
-
-    .workshop-content {
-      max-width: var(--max-width);
-      margin: 0 auto;
+    .workshop-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
       align-items: start;
     }
 
-    .workshop-schedule {
-      list-style: none;
-    }
+    .schedule-list { list-style: none; }
 
-    .workshop-schedule li {
+    .schedule-item {
       display: grid;
       grid-template-columns: 80px 1fr;
-      gap: 1.5rem;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
-    .workshop-schedule li:last-child { border-bottom: none; }
+    .schedule-item:last-child { border-bottom: none; }
 
     .schedule-time {
-      font-size: 0.85rem;
+      font-size: 0.8125rem;
       font-weight: 600;
-      color: var(--color-accent-start);
+      color: var(--color-accent);
       padding-top: 0.15rem;
     }
 
     .schedule-title {
       font-weight: 600;
-      color: #fff;
-      margin-bottom: 0.25rem;
+      color: var(--color-white);
+      margin-bottom: 0.375rem;
+      font-size: 1.0625rem;
     }
 
     .schedule-desc {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.5;
+      font-size: 0.9375rem;
+      font-weight: 300;
+      color: var(--color-grey-400);
+      line-height: 1.6;
     }
 
-    .workshop-details h3 {
-      color: #fff;
-      margin-bottom: 1.5rem;
-      font-size: 1.25rem;
+    .takeaway-section h3 {
+      color: var(--color-white);
+      margin-bottom: 2rem;
+      font-size: 1.375rem;
     }
 
-    .takeaway-list {
-      list-style: none;
-      margin-bottom: 2.5rem;
-    }
+    .takeaway-list { list-style: none; margin-bottom: 3rem; }
 
     .takeaway-list li {
-      padding: 0.75rem 0;
-      padding-left: 2rem;
+      padding: 0.875rem 0;
+      padding-left: 1.75rem;
       position: relative;
-      color: rgba(255,255,255,0.8);
+      color: var(--color-grey-400);
+      font-weight: 300;
+      font-size: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
     }
+
+    .takeaway-list li:last-child { border-bottom: none; }
 
     .takeaway-list li::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 1.1rem;
-      width: 10px;
-      height: 10px;
+      top: 1.25rem;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--gradient-accent);
+      background: var(--color-accent);
     }
 
-    .workshop-cta {
-      padding-top: 1rem;
-    }
-
-    .workshop-label {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: var(--gradient-accent);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-    }
-
-    /* ── Programme Section ── */
+    /* ── Programme / Sprint Cards ── */
     .sprint-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
-      max-width: var(--max-width);
-      margin: 0 auto 3rem;
+      margin-bottom: 3rem;
     }
 
     .sprint-card {
-      background: #fff;
-      border: 1px solid var(--color-border);
-      border-radius: 12px;
+      background: var(--color-white);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-card);
       padding: 2.5rem 2rem;
       position: relative;
       overflow: hidden;
+      transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .sprint-card:hover {
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
     }
 
     .sprint-card::before {
@@ -429,28 +461,29 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
+      height: 3px;
       background: var(--gradient-accent);
     }
 
-    .sprint-number {
-      font-size: 0.8rem;
+    .sprint-label {
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      background: var(--gradient-accent);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--color-accent-dark);
       margin-bottom: 0.5rem;
     }
 
-    .sprint-card h3 { margin-bottom: 0.25rem; }
+    .sprint-card h3 {
+      margin-bottom: 0.25rem;
+      color: var(--color-charcoal);
+    }
 
     .sprint-weeks {
-      font-size: 0.85rem;
-      color: var(--color-text-light);
-      margin-bottom: 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-grey-400);
+      margin-bottom: 1.5rem;
     }
 
     .sprint-card ul {
@@ -458,87 +491,81 @@
     }
 
     .sprint-card ul li {
-      padding: 0.35rem 0;
+      padding: 0.4rem 0;
       padding-left: 1.25rem;
       position: relative;
-      font-size: 0.95rem;
-      color: var(--color-text-light);
+      font-size: 0.9375rem;
+      font-weight: 300;
+      color: var(--color-grey-600);
     }
 
     .sprint-card ul li::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 0.7rem;
-      width: 6px;
-      height: 6px;
+      top: 0.75rem;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: var(--color-accent-start);
+      background: var(--color-accent);
     }
 
-    .programme-details {
-      max-width: var(--max-width);
-      margin: 0 auto;
+    .programme-meta {
+      text-align: center;
+      padding: 2rem 2.5rem;
+      background: var(--color-grey-100);
+      border-radius: var(--radius-card);
+      margin-bottom: 2.5rem;
+    }
+
+    .programme-meta p {
+      font-weight: 300;
+      color: var(--color-grey-600);
+    }
+
+    .programme-meta strong {
+      font-weight: 700;
+      color: var(--color-charcoal);
+    }
+
+    .funnel-banner {
       text-align: center;
       padding: 2rem;
-      background: var(--color-bg-alt);
-      border-radius: 12px;
-      border: 1px solid var(--color-border);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-card);
+      color: var(--color-grey-600);
+      font-weight: 300;
     }
 
-    .programme-details p {
-      color: var(--color-text-light);
-      font-size: 1rem;
+    .funnel-banner strong {
+      font-weight: 700;
+      color: var(--color-accent-dark);
     }
 
-    .programme-details strong {
-      color: var(--color-primary);
-    }
-
-    .funnel-connector {
-      max-width: var(--max-width);
-      margin: 3rem auto;
-      text-align: center;
-      padding: 2rem;
-      border: 2px dashed var(--color-border);
-      border-radius: 12px;
-      color: var(--color-text-light);
-      font-size: 0.95rem;
-    }
-
-    .funnel-connector strong {
-      background: var(--gradient-accent);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* ── Team Section ── */
+    /* ── Team ── */
     .team-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 3rem;
-      max-width: 900px;
+      gap: 4rem;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    .team-card {
-      text-align: center;
-    }
+    .team-card { text-align: left; }
 
     .team-photo {
-      width: 120px;
-      height: 120px;
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
-      margin: 0 auto 1.5rem;
-      background: var(--color-bg-alt);
+      margin-bottom: 1.5rem;
+      background: var(--color-charcoal-light);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      color: var(--color-primary);
-      border: 3px solid var(--color-border);
+      color: var(--color-accent);
+      border: 2px solid rgba(52, 211, 153, 0.3);
       overflow: hidden;
     }
 
@@ -548,99 +575,103 @@
       object-fit: cover;
     }
 
-    .team-card h3 { margin-bottom: 0.25rem; }
+    .team-card h3 {
+      color: var(--color-white);
+      margin-bottom: 0.25rem;
+    }
 
     .team-role {
-      font-size: 0.9rem;
-      color: var(--color-text-light);
-      margin-bottom: 1rem;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--color-grey-400);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
     }
 
     .team-desc {
-      font-size: 0.9rem;
-      color: var(--color-text-light);
-      line-height: 1.6;
-    }
-
-    .team-label {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-accent-start);
-      margin-bottom: 0.5rem;
+      font-size: 0.9375rem;
+      font-weight: 300;
+      color: var(--color-grey-400);
+      line-height: 1.7;
     }
 
     /* ── References ── */
-    .references {
+    .ref-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 3rem;
+      gap: 3.5rem;
       flex-wrap: wrap;
-      max-width: var(--max-width);
-      margin: 0 auto;
     }
 
     .ref-item {
-      font-size: 0.95rem;
+      font-size: 0.9375rem;
       font-weight: 600;
-      color: var(--color-text-light);
-      letter-spacing: 0.02em;
+      color: var(--color-grey-400);
+      letter-spacing: 0.03em;
       white-space: nowrap;
+      transition: color var(--transition-fast);
     }
 
-    .ref-divider {
+    .ref-item:hover { color: var(--color-charcoal); }
+
+    .ref-dot {
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background: var(--color-border);
+      background: var(--color-grey-200);
     }
 
     /* ── CTA Section ── */
     .cta-section {
-      background: var(--color-dark);
-      color: #fff;
-      padding: var(--section-padding);
       text-align: center;
+      padding: var(--section-py) 0;
     }
 
     .cta-section h2 {
-      color: #fff;
-      margin-bottom: 1rem;
+      color: var(--color-white);
+      margin-bottom: 1.25rem;
     }
 
     .cta-section p {
-      color: rgba(255,255,255,0.65);
-      margin-bottom: 2.5rem;
+      color: var(--color-grey-400);
+      font-weight: 300;
       font-size: 1.125rem;
+      margin-bottom: 3rem;
     }
 
     .cta-email {
-      font-size: 1.25rem;
-      font-weight: 600;
-      background: var(--gradient-accent);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
       display: inline-block;
-      margin-bottom: 2rem;
-      transition: opacity 0.2s;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--color-accent);
+      margin-bottom: 2.5rem;
+      transition: color var(--transition-fast);
+      letter-spacing: -0.01em;
     }
 
-    .cta-email:hover { opacity: 0.8; }
+    .cta-email:hover { color: var(--color-accent-hover); }
 
     /* ── Footer ── */
     .footer {
-      padding: 2rem;
+      padding: 2rem 0;
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--color-text-light);
-      border-top: 1px solid var(--color-border);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--color-grey-600);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: var(--color-black);
     }
 
-    /* ── Mobile Nav ── */
+    .footer p { color: var(--color-grey-600); }
+
+    /* ── Section header pattern ── */
+    .sh { max-width: 700px; margin-bottom: 4rem; }
+    .sh-center { text-align: center; margin-left: auto; margin-right: auto; }
+    .sh p { margin-top: 1rem; color: var(--color-grey-600); font-size: 1.125rem; font-weight: 300; }
+    .section-dark .sh p { color: var(--color-grey-400); }
+
+    /* ── Mobile ── */
     @media (max-width: 768px) {
       .nav-toggle { display: block; }
 
@@ -648,53 +679,41 @@
         position: fixed;
         top: 0;
         right: -100%;
-        width: 280px;
+        width: 300px;
         height: 100vh;
-        background: #fff;
+        background: var(--color-black);
         flex-direction: column;
-        padding: 5rem 2rem 2rem;
-        gap: 1.5rem;
-        box-shadow: -4px 0 24px rgba(0,0,0,0.1);
-        transition: right 0.3s ease;
+        padding: 6rem 2.5rem 2rem;
+        gap: 1.75rem;
+        transition: right var(--transition-fast);
       }
 
       .nav.open { right: 0; }
 
-      .nav a { font-size: 1.1rem; }
+      .nav a { font-size: 1rem; color: var(--color-grey-400); }
 
-      .nav-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
       .nav-toggle.open span:nth-child(2) { opacity: 0; }
-      .nav-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+      .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-      .hero { padding: 8rem 2rem 4rem; }
+      .hero { padding: 9rem 0 4rem; }
       .hero-ctas { flex-direction: column; }
-      .hero-ctas .btn { text-align: center; }
+      .hero-ctas .btn { text-align: center; justify-content: center; }
 
-      .workshop-content {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-
-      .sprint-grid { grid-template-columns: 1fr; }
-
-      .team-grid { grid-template-columns: 1fr; gap: 2rem; }
-
-      .references { gap: 1.5rem; }
-      .ref-divider { display: none; }
-
-      :root { --section-padding: 4rem 1.5rem; }
-    }
-
-    @media (max-width: 480px) {
-      .card-grid { grid-template-columns: 1fr; }
+      .problem-grid { grid-template-columns: 1fr; }
       .approach-grid { grid-template-columns: 1fr; }
+      .workshop-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .sprint-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .ref-row { gap: 2rem; }
+      .ref-dot { display: none; }
     }
 
     /* ── Scroll Reveal ── */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
     .reveal.visible {
@@ -706,24 +725,19 @@
 <body>
 
   <!-- ── Header ── -->
-  <header class="header" id="header">
+  <header class="header">
     <div class="header-inner">
       <a href="#" class="header-logo" aria-label="Hebbian home">
         <svg viewBox="0 0 1332 290" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M54 263.6C54 263.048 54.4477 262.6 55 262.6H1277.58C1278.13 262.6 1278.58 263.048 1278.58 263.6V276C1278.58 276.552 1278.13 277 1277.58 277H55C54.4477 277 54 276.552 54 276V263.6Z" fill="url(#logo-grad)" fill-opacity="0.8"/>
-          <path d="M187.171 166.331H98.928V213.333C98.928 230.382 102.845 235.912 122.89 235.451V242.133H54V235.451C73.584 235.682 77.5008 230.382 77.5008 214.715V111.496C77.5008 96.9808 73.1232 91.2208 54 91.6816V85H122.89V91.6816C106.992 91.2208 98.928 94.4464 98.928 111.035V157.576H187.171V111.035C187.171 96.9808 182.102 91.2208 163.21 91.6816V85H232.099V91.6816C212.746 91.4512 208.598 96.52 208.598 111.496V215.176C208.598 230.613 213.437 236.373 232.099 235.451V242.133H163.21V235.451C183.024 235.912 187.171 229.461 187.171 215.867V166.331Z" fill="#444444"/>
-          <path d="M381.685 132.232V188.45H375.003C372.699 171.63 364.405 163.797 341.825 163.797H312.334V211.72C312.334 233.147 314.408 235.451 343.899 235.451C376.155 235.451 390.44 224.162 400.808 205.038H408.181L398.734 242.133H266.485V235.451C285.838 236.142 290.907 230.613 290.907 214.946V111.266C290.907 96.2896 285.608 91.2208 266.485 91.6816V85H395.278L396.661 118.869H389.979C384.68 101.589 374.081 91.6816 350.811 91.6816H312.334V157.115H343.438C362.331 157.115 374.312 150.434 375.003 132.232H381.685Z" fill="#444444"/>
-          <path d="M441.416 85H520.904C556.846 85 572.974 102.741 572.974 122.325C572.974 137.762 563.297 155.272 527.816 159.189V159.65C559.381 162.875 579.425 175.547 579.425 200.43C579.425 219.093 564.219 242.133 521.134 242.133H441.416V235.451C462.843 235.912 465.147 228.539 465.147 214.946V110.805C465.147 98.5936 462.152 91.2208 441.416 91.6816V85ZM486.574 163.106V219.093C486.574 231.074 492.795 235.451 509.384 235.451H521.365C541.87 235.451 554.542 222.549 554.542 201.122C554.542 176.008 535.88 163.106 504.776 163.106H486.574ZM486.574 156.424H508.693C537.032 156.424 548.782 143.982 548.782 125.781C548.782 107.349 536.801 91.6816 512.84 91.6816H486.574V156.424Z" fill="#444444"/>
-          <path d="M620.381 85H699.869C735.811 85 751.939 102.741 751.939 122.325C751.939 137.762 742.262 155.272 706.781 159.189V159.65C738.346 162.875 758.39 175.547 758.39 200.43C758.39 219.093 743.184 242.133 700.099 242.133H620.381V235.451C641.808 235.912 644.112 228.539 644.112 214.946V110.805C644.112 98.5936 641.117 91.2208 620.381 91.6816V85ZM665.539 163.106V219.093C665.539 231.074 671.76 235.451 688.349 235.451H700.33C720.835 235.451 733.507 222.549 733.507 201.122C733.507 176.008 714.845 163.106 683.741 163.106H665.539ZM665.539 156.424H687.658C715.997 156.424 727.747 143.982 727.747 125.781C727.747 107.349 715.766 91.6816 691.805 91.6816H665.539V156.424Z" fill="#444444"/>
-          <path d="M798.194 85H869.618V91.6816C851.647 90.9904 844.735 95.5984 844.735 110.344V215.637C844.735 230.382 849.803 236.373 869.618 235.451V242.133H798.194V235.451C818.008 235.912 823.307 231.074 823.307 216.328V110.344C823.307 96.9808 819.391 90.9904 798.194 91.6816V85Z" fill="#444444"/>
-          <path d="M1005.9 179.925H944.156L937.705 196.974C933.557 208.034 931.945 213.333 931.945 218.171C931.945 228.539 939.087 234.76 951.989 235.451V242.133H899.458V235.451C908.213 234.99 915.356 228.078 925.033 203.886L969.5 93.064L966.044 85H987.471L1040.92 211.72C1048.3 229.23 1053.83 233.608 1063.73 235.451V242.133H1002.45V235.451C1015.58 234.76 1021.57 231.304 1021.57 222.779C1021.57 217.941 1020.65 214.024 1014.89 200.661L1005.9 179.925ZM1001.76 170.018L973.417 102.28L947.842 170.018H1001.76Z" fill="#444444"/>
-          <path d="M1090.58 85H1124.68L1244.95 208.725V119.56C1244.95 100.437 1235.27 91.912 1217.07 91.6816V85H1278.59V91.6816C1258.31 92.6032 1253.7 104.584 1253.7 127.624V216.328C1253.7 224.392 1257.16 238.677 1257.16 244.206H1244.95C1241.95 238.907 1232.97 227.848 1226.98 221.858L1130.44 121.403V209.877C1130.44 226.696 1140.81 234.53 1158.78 235.451V242.133H1094.27V235.451C1111.08 236.603 1121.68 226.005 1121.68 209.877V113.109L1112.7 103.893C1103.48 94.216 1099.33 92.3728 1090.58 91.6816V85Z" fill="#444444"/>
-          <defs>
-            <linearGradient id="logo-grad" x1="53.04" y1="262.6" x2="1277.04" y2="262.599" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#34D399"/>
-              <stop offset="1" stop-color="#22D3EE"/>
-            </linearGradient>
-          </defs>
+          <path d="M54 263.6C54 263.048 54.4477 262.6 55 262.6H1277.58C1278.13 262.6 1278.58 263.048 1278.58 263.6V276C1278.58 276.552 1278.13 277 1277.58 277H55C54.4477 277 54 276.552 54 276V263.6Z" fill="url(#lg)" fill-opacity="0.8"/>
+          <path d="M187.171 166.331H98.928V213.333C98.928 230.382 102.845 235.912 122.89 235.451V242.133H54V235.451C73.584 235.682 77.5008 230.382 77.5008 214.715V111.496C77.5008 96.9808 73.1232 91.2208 54 91.6816V85H122.89V91.6816C106.992 91.2208 98.928 94.4464 98.928 111.035V157.576H187.171V111.035C187.171 96.9808 182.102 91.2208 163.21 91.6816V85H232.099V91.6816C212.746 91.4512 208.598 96.52 208.598 111.496V215.176C208.598 230.613 213.437 236.373 232.099 235.451V242.133H163.21V235.451C183.024 235.912 187.171 229.461 187.171 215.867V166.331Z" fill="#ffffff"/>
+          <path d="M381.685 132.232V188.45H375.003C372.699 171.63 364.405 163.797 341.825 163.797H312.334V211.72C312.334 233.147 314.408 235.451 343.899 235.451C376.155 235.451 390.44 224.162 400.808 205.038H408.181L398.734 242.133H266.485V235.451C285.838 236.142 290.907 230.613 290.907 214.946V111.266C290.907 96.2896 285.608 91.2208 266.485 91.6816V85H395.278L396.661 118.869H389.979C384.68 101.589 374.081 91.6816 350.811 91.6816H312.334V157.115H343.438C362.331 157.115 374.312 150.434 375.003 132.232H381.685Z" fill="#ffffff"/>
+          <path d="M441.416 85H520.904C556.846 85 572.974 102.741 572.974 122.325C572.974 137.762 563.297 155.272 527.816 159.189V159.65C559.381 162.875 579.425 175.547 579.425 200.43C579.425 219.093 564.219 242.133 521.134 242.133H441.416V235.451C462.843 235.912 465.147 228.539 465.147 214.946V110.805C465.147 98.5936 462.152 91.2208 441.416 91.6816V85ZM486.574 163.106V219.093C486.574 231.074 492.795 235.451 509.384 235.451H521.365C541.87 235.451 554.542 222.549 554.542 201.122C554.542 176.008 535.88 163.106 504.776 163.106H486.574ZM486.574 156.424H508.693C537.032 156.424 548.782 143.982 548.782 125.781C548.782 107.349 536.801 91.6816 512.84 91.6816H486.574V156.424Z" fill="#ffffff"/>
+          <path d="M620.381 85H699.869C735.811 85 751.939 102.741 751.939 122.325C751.939 137.762 742.262 155.272 706.781 159.189V159.65C738.346 162.875 758.39 175.547 758.39 200.43C758.39 219.093 743.184 242.133 700.099 242.133H620.381V235.451C641.808 235.912 644.112 228.539 644.112 214.946V110.805C644.112 98.5936 641.117 91.2208 620.381 91.6816V85ZM665.539 163.106V219.093C665.539 231.074 671.76 235.451 688.349 235.451H700.33C720.835 235.451 733.507 222.549 733.507 201.122C733.507 176.008 714.845 163.106 683.741 163.106H665.539ZM665.539 156.424H687.658C715.997 156.424 727.747 143.982 727.747 125.781C727.747 107.349 715.766 91.6816 691.805 91.6816H665.539V156.424Z" fill="#ffffff"/>
+          <path d="M798.194 85H869.618V91.6816C851.647 90.9904 844.735 95.5984 844.735 110.344V215.637C844.735 230.382 849.803 236.373 869.618 235.451V242.133H798.194V235.451C818.008 235.912 823.307 231.074 823.307 216.328V110.344C823.307 96.9808 819.391 90.9904 798.194 91.6816V85Z" fill="#ffffff"/>
+          <path d="M1005.9 179.925H944.156L937.705 196.974C933.557 208.034 931.945 213.333 931.945 218.171C931.945 228.539 939.087 234.76 951.989 235.451V242.133H899.458V235.451C908.213 234.99 915.356 228.078 925.033 203.886L969.5 93.064L966.044 85H987.471L1040.92 211.72C1048.3 229.23 1053.83 233.608 1063.73 235.451V242.133H1002.45V235.451C1015.58 234.76 1021.57 231.304 1021.57 222.779C1021.57 217.941 1020.65 214.024 1014.89 200.661L1005.9 179.925ZM1001.76 170.018L973.417 102.28L947.842 170.018H1001.76Z" fill="#ffffff"/>
+          <path d="M1090.58 85H1124.68L1244.95 208.725V119.56C1244.95 100.437 1235.27 91.912 1217.07 91.6816V85H1278.59V91.6816C1258.31 92.6032 1253.7 104.584 1253.7 127.624V216.328C1253.7 224.392 1257.16 238.677 1257.16 244.206H1244.95C1241.95 238.907 1232.97 227.848 1226.98 221.858L1130.44 121.403V209.877C1130.44 226.696 1140.81 234.53 1158.78 235.451V242.133H1094.27V235.451C1111.08 236.603 1121.68 226.005 1121.68 209.877V113.109L1112.7 103.893C1103.48 94.216 1099.33 92.3728 1090.58 91.6816V85Z" fill="#ffffff"/>
+          <defs><linearGradient id="lg" x1="53.04" y1="262.6" x2="1277.04" y2="262.599" gradientUnits="userSpaceOnUse"><stop stop-color="#34D399"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
         </svg>
       </a>
       <nav class="nav" id="nav">
@@ -740,285 +754,278 @@
   </header>
 
   <!-- ── Hero ── -->
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <h1>AI Strategy That Sticks</h1>
-      <p>We build AI capability &mdash; from first prompt to production agent. Independent advisory for leadership teams. Based in Switzerland.</p>
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="label label-accent">AI Strategy &amp; Adoption</div>
+      <h1>From First Prompt to Production Agent</h1>
+      <p class="hero-sub">Independent AI advisory for leadership teams. We build capability that compounds &mdash; not dependency on us.</p>
       <div class="hero-ctas">
-        <a href="#workshop" class="btn btn-primary">Book the Intro Workshop</a>
-        <a href="#programme" class="btn btn-secondary">Explore the Full Programme</a>
+        <a href="#workshop" class="btn btn-primary btn-arrow">Book the Intro Workshop</a>
+        <a href="#programme" class="btn btn-secondary btn-arrow">Explore the Programme</a>
       </div>
     </div>
   </section>
 
-  <!-- ── Problem Statement ── -->
-  <section class="section" id="problem">
-    <div class="section-header reveal">
-      <h2>The Challenge with AI Today</h2>
-      <div class="gradient-line"></div>
-      <p>There is significant noise in the AI space. What represents best-in-class today may be obsolete within months.</p>
-    </div>
-    <div class="card-grid">
-      <div class="card problem-card reveal">
-        <div class="card-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
-        <h3>Too Many Tools, No Strategy</h3>
-        <p>Every week brings a new AI tool. Off-the-shelf platforms are designed around generic workflows that fail to account for how your team actually operates.</p>
+  <!-- ── Problem ── -->
+  <section class="section-dark section-pad">
+    <div class="container">
+      <div class="sh reveal">
+        <div class="label label-accent">The Challenge</div>
+        <h2>Why Most AI Initiatives Stall</h2>
       </div>
-      <div class="card problem-card reveal">
-        <div class="card-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      <div class="problem-grid">
+        <div class="problem-card reveal">
+          <div class="label">01</div>
+          <h3>Too Many Tools, No Strategy</h3>
+          <p>Every week brings a new AI tool. Off-the-shelf platforms are designed around generic workflows that cannot keep pace with how your team actually operates.</p>
         </div>
-        <h3>Vendors Sell Products, Not Capability</h3>
-        <p>Most AI vendors want to lock you into their platform. You need independence and impartial guidance that an internal team cannot provide alone.</p>
-      </div>
-      <div class="card problem-card reveal">
-        <div class="card-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <div class="problem-card reveal">
+          <div class="label">02</div>
+          <h3>Vendors Sell Products, Not Capability</h3>
+          <p>Most AI vendors want to lock you into their platform. You need independence and impartial guidance that an internal team cannot provide alone.</p>
         </div>
-        <h3>Top-Down Mandates Fail</h3>
-        <p>When leadership treats AI as a delegated experiment, adoption stalls and never compounds. Sustainable AI adoption is a cultural shift championed from the partnership level down.</p>
+        <div class="problem-card reveal">
+          <div class="label">03</div>
+          <h3>Top-Down Mandates Fail</h3>
+          <p>When leadership treats AI as a delegated experiment, adoption stalls and never compounds. Sustainable AI adoption is a cultural shift championed from the top.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ── Approach ── -->
-  <section class="section section-alt" id="approach">
-    <div class="section-header reveal">
-      <h2>How We Work</h2>
-      <div class="gradient-line"></div>
-      <p>We provide the technical depth, the curation, and the continuous iteration &mdash; so your team stays focused on their actual work.</p>
-    </div>
-    <div class="approach-grid">
-      <div class="approach-item reveal">
-        <div class="approach-number">01</div>
-        <h3>No Slides. Everything Built Live.</h3>
-        <p>We teach by doing. Every session produces real artifacts &mdash; live demos, screen recordings, and interactive exercises. Your team walks away with tools they actually use.</p>
+  <section class="section-light section-pad" id="approach">
+    <div class="container">
+      <div class="sh reveal">
+        <div class="label label-muted">Our Approach</div>
+        <h2>How We Work</h2>
+        <p>We handle the technical depth, the curation, and the continuous iteration &mdash; so your team stays focused on their actual work.</p>
       </div>
-      <div class="approach-item reveal">
-        <div class="approach-number">02</div>
-        <h3>Technical Depth Meets Business Context</h3>
-        <p>Our team combines hands-on AI architecture experience with deal-floor and investment workflow expertise. We speak both languages fluently.</p>
-      </div>
-      <div class="approach-item reveal">
-        <div class="approach-number">03</div>
-        <h3>Independent. Not a Vendor.</h3>
-        <p>We are a third-party advisory. We recommend the right tools for your context, not the ones that pay us commission. Your data stays yours.</p>
-      </div>
-      <div class="approach-item reveal">
-        <div class="approach-number">04</div>
-        <h3>Top-Down + Bottom-Up</h3>
-        <p>We work with leadership on strategy and with analysts on execution simultaneously. Culture shifts require both.</p>
+      <div class="approach-grid">
+        <div class="approach-item reveal">
+          <div class="approach-number">01</div>
+          <h3>No Slides. Everything Built Live.</h3>
+          <p>Every session produces real artifacts &mdash; live demos, screen recordings, and interactive exercises. Your team walks away with tools they actually use.</p>
+        </div>
+        <div class="approach-item reveal">
+          <div class="approach-number">02</div>
+          <h3>Technical Depth Meets Business Context</h3>
+          <p>Our team combines hands-on AI architecture experience with deal-floor and investment workflow expertise. We speak both languages fluently.</p>
+        </div>
+        <div class="approach-item reveal">
+          <div class="approach-number">03</div>
+          <h3>Independent. Not a Vendor.</h3>
+          <p>We are a third-party advisory. We recommend the right tools for your context, not the ones that pay us commission. Your data stays yours.</p>
+        </div>
+        <div class="approach-item reveal">
+          <div class="approach-number">04</div>
+          <h3>Top-Down + Bottom-Up</h3>
+          <p>We work with leadership on strategy and with analysts on execution simultaneously. Culture shifts require both.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ── 0 to Agent Workshop ── -->
-  <section class="workshop" id="workshop">
-    <div class="section-header reveal">
-      <span class="workshop-label">New &mdash; Intro Package</span>
-      <h2>0 to Agent</h2>
-      <p>Your team's first 3 hours with AI. No slides. No theory dumps. Everything built live, together.</p>
-    </div>
-    <div class="workshop-content">
-      <div class="reveal">
-        <h3 style="color:#fff; margin-bottom:1.5rem; font-size:1rem; text-transform:uppercase; letter-spacing:0.1em; color:rgba(255,255,255,0.5);">The 3-Hour Journey</h3>
-        <ul class="workshop-schedule">
-          <li>
-            <span class="schedule-time">45 min</span>
-            <div>
-              <div class="schedule-title">Foundations</div>
-              <div class="schedule-desc">AI landscape demystified. What LLMs actually are (and are not). Participants identify their own use cases.</div>
-            </div>
-          </li>
-          <li>
-            <span class="schedule-time">45 min</span>
-            <div>
-              <div class="schedule-title">Prompting Masterclass</div>
-              <div class="schedule-desc">From basic queries to structured prompting. Participants work on their real tasks. Immediate results.</div>
-            </div>
-          </li>
-          <li>
-            <span class="schedule-time">15 min</span>
-            <div>
-              <div class="schedule-title">Break</div>
-              <div class="schedule-desc"></div>
-            </div>
-          </li>
-          <li>
-            <span class="schedule-time">60 min</span>
-            <div>
-              <div class="schedule-title">Build Your First Agent</div>
-              <div class="schedule-desc">Guided build of a working AI agent tailored to your team's domain. Leave with something you can use Monday morning.</div>
-            </div>
-          </li>
-          <li>
-            <span class="schedule-time">15 min</span>
-            <div>
-              <div class="schedule-title">Roadmap &amp; Discussion</div>
-              <div class="schedule-desc">What comes next. How the full programme builds on this foundation. Open Q&amp;A.</div>
-            </div>
-          </li>
-        </ul>
+  <section class="section-black section-pad" id="workshop">
+    <div class="container">
+      <div class="workshop-header reveal">
+        <div class="label label-accent">Intro Package</div>
+        <h2>0 to Agent</h2>
+        <p>Your team's first 3 hours with AI. No slides. No theory dumps. Everything built live, together.</p>
       </div>
-      <div class="workshop-details reveal">
-        <h3>What Your Team Walks Away With</h3>
-        <ul class="takeaway-list">
-          <li>A working AI agent built during the session</li>
-          <li>A personal prompt library for daily workflows</li>
-          <li>Clarity on where AI fits &mdash; and where it doesn't</li>
-          <li>Confidence to start using AI tools productively, immediately</li>
-        </ul>
-        <div class="workshop-cta">
-          <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      <div class="workshop-layout">
+        <div class="reveal">
+          <div class="label label-muted" style="color: var(--color-grey-600);">The 3-Hour Journey</div>
+          <ul class="schedule-list">
+            <li class="schedule-item">
+              <span class="schedule-time">45 min</span>
+              <div>
+                <div class="schedule-title">Foundations</div>
+                <div class="schedule-desc">AI landscape demystified. What LLMs actually are (and are not). Participants identify their own use cases.</div>
+              </div>
+            </li>
+            <li class="schedule-item">
+              <span class="schedule-time">45 min</span>
+              <div>
+                <div class="schedule-title">Prompting Masterclass</div>
+                <div class="schedule-desc">From basic queries to structured prompting. Participants work on their real tasks. Immediate results.</div>
+              </div>
+            </li>
+            <li class="schedule-item">
+              <span class="schedule-time">15 min</span>
+              <div>
+                <div class="schedule-title">Break</div>
+              </div>
+            </li>
+            <li class="schedule-item">
+              <span class="schedule-time">60 min</span>
+              <div>
+                <div class="schedule-title">Build Your First Agent</div>
+                <div class="schedule-desc">Guided build of a working AI agent tailored to your team's domain. Leave with something you can use Monday morning.</div>
+              </div>
+            </li>
+            <li class="schedule-item">
+              <span class="schedule-time">15 min</span>
+              <div>
+                <div class="schedule-title">Roadmap &amp; Discussion</div>
+                <div class="schedule-desc">What comes next. How the full programme builds on this foundation. Open Q&amp;A.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="takeaway-section reveal">
+          <h3>What Your Team Walks Away With</h3>
+          <ul class="takeaway-list">
+            <li>A working AI agent built during the session</li>
+            <li>A personal prompt library for daily workflows</li>
+            <li>Clarity on where AI fits &mdash; and where it doesn't</li>
+            <li>Confidence to start using AI tools productively, immediately</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary btn-arrow">Get in Touch</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── Full Programme ── -->
-  <section class="section" id="programme">
-    <div class="section-header reveal">
-      <h2>The AI Playbook Programme</h2>
-      <div class="gradient-line"></div>
-      <p>3 Sprints. 18 Weeks. A complete AI capability built from the inside.</p>
-    </div>
-    <div class="sprint-grid">
-      <div class="sprint-card reveal">
-        <div class="sprint-number">Sprint 1</div>
-        <h3>Foundation</h3>
-        <div class="sprint-weeks">Weeks 1&ndash;6</div>
-        <ul>
-          <li>AI fundamentals, investment workflows, agentic tooling</li>
-          <li>3 hands-on kick-off workshops &mdash; live demos, not slides</li>
-          <li>Client lead planning: cadence, success criteria, objectives</li>
-          <li>Partnership team alignment on direction</li>
-        </ul>
+  <!-- ── Programme ── -->
+  <section class="section-light section-pad" id="programme">
+    <div class="container">
+      <div class="sh sh-center reveal">
+        <div class="label label-muted">Full Programme</div>
+        <h2>The AI Playbook Programme</h2>
+        <p>3 Sprints. 18 Weeks. A complete AI capability built from the inside.</p>
       </div>
-      <div class="sprint-card reveal">
-        <div class="sprint-number">Sprint 2</div>
-        <h3>Integration</h3>
-        <div class="sprint-weeks">Weeks 7&ndash;12</div>
-        <ul>
-          <li>Analyst cohort sessions: review work product, challenge outputs</li>
-          <li>Use-case log and prompt library maintained each session</li>
-          <li>AI as sparring partner &mdash; no prescribed verdicts</li>
-          <li>Partnership readout: findings, prioritisation, blockers</li>
-        </ul>
+      <div class="sprint-grid">
+        <div class="sprint-card reveal">
+          <div class="sprint-label">Sprint 1</div>
+          <h3>Foundation</h3>
+          <div class="sprint-weeks">Weeks 1&ndash;6</div>
+          <ul>
+            <li>AI fundamentals, investment workflows, agentic tooling</li>
+            <li>3 hands-on kick-off workshops &mdash; live demos, not slides</li>
+            <li>Client lead planning: cadence, success criteria, objectives</li>
+            <li>Partnership team alignment on direction</li>
+          </ul>
+        </div>
+        <div class="sprint-card reveal">
+          <div class="sprint-label">Sprint 2</div>
+          <h3>Integration</h3>
+          <div class="sprint-weeks">Weeks 7&ndash;12</div>
+          <ul>
+            <li>Analyst cohort sessions: review work product, challenge outputs</li>
+            <li>Use-case log and prompt library maintained each session</li>
+            <li>AI as sparring partner &mdash; no prescribed verdicts</li>
+            <li>Partnership readout: findings, prioritisation, blockers</li>
+          </ul>
+        </div>
+        <div class="sprint-card reveal">
+          <div class="sprint-label">Sprint 3</div>
+          <h3>Autonomy</h3>
+          <div class="sprint-weeks">Weeks 13&ndash;18</div>
+          <ul>
+            <li>Scope broadens to wider team adoption</li>
+            <li>Deliverable: AI Playbook from real session logs and use cases</li>
+            <li>Final partnership presentation: before-and-after, ROI</li>
+            <li>Internal champion identified and briefed for self-sufficiency</li>
+          </ul>
+        </div>
       </div>
-      <div class="sprint-card reveal">
-        <div class="sprint-number">Sprint 3</div>
-        <h3>Autonomy</h3>
-        <div class="sprint-weeks">Weeks 13&ndash;18</div>
-        <ul>
-          <li>Scope broadens to wider team adoption</li>
-          <li>Deliverable: AI Playbook from real session logs and use cases</li>
-          <li>Final partnership presentation: before-and-after, ROI</li>
-          <li>Internal champion identified and briefed for self-sufficiency</li>
-        </ul>
+      <div class="programme-meta reveal">
+        <p><strong>CHF 28,000 per sprint</strong> &middot; Both consultants present every session &middot; Live demos &middot; Custom AI Playbook deliverable &middot; Priority async support</p>
       </div>
-    </div>
-
-    <div class="programme-details reveal">
-      <p><strong>CHF 28,000 per sprint</strong> &middot; Both consultants present every session &middot; Live demos &middot; Custom AI Playbook deliverable &middot; Priority async support between sessions</p>
-    </div>
-
-    <div class="funnel-connector reveal">
-      <strong>0 to Agent Workshop</strong> &rarr; The intro workshop is designed as the natural entry point to Sprint 1. Start with 3 hours, scale to 18 weeks.
+      <div class="funnel-banner reveal">
+        <strong>0 to Agent Workshop</strong> &rarr; The intro workshop is the natural entry point to Sprint 1. Start with 3 hours, scale to 18 weeks.
+      </div>
     </div>
   </section>
 
   <!-- ── Team ── -->
-  <section class="section section-alt" id="team">
-    <div class="section-header reveal">
-      <h2>Who You'll Work With</h2>
-      <div class="gradient-line"></div>
-      <p>Both consultants are present for every session &mdash; providing the dual lens of technology and business that a single-discipline team cannot replicate.</p>
-    </div>
-    <div class="team-grid">
-      <div class="team-card reveal">
-        <div class="team-photo">
-          <!-- Replace with: <img src="assets/cameron.jpg" alt="Cameron Weibel"> -->
-          CW
-        </div>
-        <div class="team-label">Technical AI Depth</div>
-        <h3>Cameron Weibel</h3>
-        <div class="team-role">Co-Founder, Hebbian &middot; Manager of AI, SWISS International Air Lines</div>
-        <p class="team-desc">Deep hands-on experience in AI architecture, model orchestration, MCP server infrastructure, and agentic system design. Extensive track record teaching AI to professionals across industries.</p>
+  <section class="section-dark section-pad" id="team">
+    <div class="container">
+      <div class="sh sh-center reveal">
+        <div class="label label-accent">The Team</div>
+        <h2>Who You'll Work With</h2>
+        <p>Both consultants are present for every session &mdash; providing the dual lens of technology and business context.</p>
       </div>
-      <div class="team-card reveal">
-        <div class="team-photo">
-          <!-- Replace with: <img src="assets/spencer.jpg" alt="Spencer Johnson"> -->
-          SJ
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-photo">
+            <!-- Replace with: <img src="assets/cameron.jpg" alt="Cameron Weibel"> -->
+            CW
+          </div>
+          <div class="label label-accent">Technical AI Depth</div>
+          <h3>Cameron Weibel</h3>
+          <div class="team-role">Co-Founder, Hebbian &middot; Manager of AI, SWISS International Air Lines</div>
+          <p class="team-desc">Deep hands-on experience in AI architecture, model orchestration, MCP server infrastructure, and agentic system design. Extensive track record teaching AI to professionals across industries.</p>
         </div>
-        <div class="team-label">Deal Floor Context</div>
-        <h3>Spencer Johnson</h3>
-        <div class="team-role">Manager, Deals Strategy &amp; Value Creation, PwC Switzerland</div>
-        <p class="team-desc">Operates directly in deal environments. Bridges AI capability with investment process reality, ensuring every tool and workflow maps to how the team actually works on live transactions.</p>
+        <div class="team-card reveal">
+          <div class="team-photo">
+            <!-- Replace with: <img src="assets/spencer.jpg" alt="Spencer Johnson"> -->
+            SJ
+          </div>
+          <div class="label label-accent">Deal Floor Context</div>
+          <h3>Spencer Johnson</h3>
+          <div class="team-role">Manager, Deals Strategy &amp; Value Creation, PwC Switzerland</div>
+          <p class="team-desc">Operates directly in deal environments. Bridges AI capability with investment process reality, ensuring every tool and workflow maps to how the team actually works on live transactions.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ── References ── -->
-  <section class="section">
-    <div class="section-header reveal">
-      <h2>Trusted By</h2>
-      <div class="gradient-line"></div>
-    </div>
-    <div class="references reveal">
-      <span class="ref-item">Swiss International Air Lines</span>
-      <span class="ref-divider"></span>
-      <span class="ref-item">Lufthansa Group</span>
-      <span class="ref-divider"></span>
-      <span class="ref-item">PwC</span>
-      <span class="ref-divider"></span>
-      <span class="ref-item">IMA USA</span>
-      <span class="ref-divider"></span>
-      <span class="ref-item">Family Offices &mdash; Zurich</span>
+  <section class="section-grey section-pad">
+    <div class="container">
+      <div class="sh sh-center reveal">
+        <div class="label label-muted">References</div>
+        <h2>Trusted By</h2>
+      </div>
+      <div class="ref-row reveal">
+        <span class="ref-item">Swiss International Air Lines</span>
+        <span class="ref-dot"></span>
+        <span class="ref-item">Lufthansa Group</span>
+        <span class="ref-dot"></span>
+        <span class="ref-item">PwC</span>
+        <span class="ref-dot"></span>
+        <span class="ref-item">IMA USA</span>
+        <span class="ref-dot"></span>
+        <span class="ref-item">Family Offices &mdash; Zurich</span>
+      </div>
     </div>
   </section>
 
-  <!-- ── CTA / Contact ── -->
-  <section class="cta-section" id="contact">
+  <!-- ── CTA ── -->
+  <section class="section-black cta-section" id="contact">
     <div class="container reveal">
+      <div class="label label-accent">Get Started</div>
       <h2>Let's Start the Conversation</h2>
       <p>Book a 30-minute call to discuss your team's AI readiness.</p>
       <a href="mailto:info@hebbian.ch" class="cta-email">info@hebbian.ch</a>
       <br><br>
-      <a href="mailto:info@hebbian.ch" class="btn btn-primary">Send Us an Email</a>
+      <a href="mailto:info@hebbian.ch" class="btn btn-primary btn-arrow">Send Us an Email</a>
     </div>
   </section>
 
   <!-- ── Footer ── -->
   <footer class="footer">
-    <p>Hebbian GmbH &middot; Oberrieden, Switzerland &middot; &copy; 2026</p>
+    <div class="container">
+      <p>Hebbian GmbH &middot; Oberrieden, Switzerland &middot; &copy; 2026</p>
+    </div>
   </footer>
 
   <script>
-    // Mobile nav toggle
     const toggle = document.getElementById('nav-toggle');
     const nav = document.getElementById('nav');
     toggle.addEventListener('click', () => {
       nav.classList.toggle('open');
       toggle.classList.toggle('open');
     });
-
-    // Close nav on link click
     nav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         nav.classList.remove('open');
         toggle.classList.remove('open');
       });
     });
-
-    // Header shadow on scroll
-    const header = document.getElementById('header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    }, { passive: true });
-
-    // Scroll reveal
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1028,7 +1035,6 @@
         }
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
     reveals.forEach(el => observer.observe(el));
   </script>
 </body>
